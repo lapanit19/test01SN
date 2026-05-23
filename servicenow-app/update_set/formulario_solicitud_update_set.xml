@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<unload log_date="2026-05-22 00:00:00">
+
+  <sys_app action="INSERT_OR_UPDATE">
+    <sys_id>a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_id>
+    <name>Formulario de Solicitud</name>
+    <scope>x_snc_form_sol</scope>
+    <version>1.0.0</version>
+    <short_description>Formulario de solicitud con Nombre, Observaciones y Descripción</short_description>
+    <description>Aplicación creada con App Engine para registrar solicitudes. Compatible con Citizen Developer.</description>
+    <active>true</active>
+    <sys_class_name>sys_app</sys_class_name>
+  </sys_app>
+
+  <sys_db_object action="INSERT_OR_UPDATE">
+    <sys_id>b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <label>Solicitud</label>
+    <plural>Solicitudes</plural>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <super_class display_value="Task">task</super_class>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <access>public</access>
+    <is_extendable>false</is_extendable>
+    <create_access>true</create_access>
+    <read_access>true</read_access>
+    <write_access>true</write_access>
+    <delete_access>false</delete_access>
+  </sys_db_object>
+
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <sys_id>c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <element>nombre_solicitante</element>
+    <column_label>Nombre del Solicitante</column_label>
+    <internal_type display_value="String">string</internal_type>
+    <max_length>255</max_length>
+    <mandatory>true</mandatory>
+    <read_only>false</read_only>
+    <active>true</active>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_dictionary</sys_class_name>
+  </sys_dictionary>
+
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <sys_id>d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <element>observaciones</element>
+    <column_label>Observaciones</column_label>
+    <internal_type display_value="String">string</internal_type>
+    <max_length>4000</max_length>
+    <mandatory>false</mandatory>
+    <read_only>false</read_only>
+    <active>true</active>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_dictionary</sys_class_name>
+  </sys_dictionary>
+
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <sys_id>e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <element>descripcion</element>
+    <column_label>Descripción</column_label>
+    <internal_type display_value="String">string</internal_type>
+    <max_length>4000</max_length>
+    <mandatory>true</mandatory>
+    <read_only>false</read_only>
+    <active>true</active>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_dictionary</sys_class_name>
+  </sys_dictionary>
+
+  <sys_ui_form action="INSERT_OR_UPDATE">
+    <sys_id>f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <view display_value="Default view">Default view</view>
+    <form_layout>[nombre_solicitante],[descripcion],[observaciones]</form_layout>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_ui_form</sys_class_name>
+  </sys_ui_form>
+
+  <sys_ui_section action="INSERT_OR_UPDATE">
+    <sys_id>a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2</sys_id>
+    <name>x_snc_form_sol_solicitud</name>
+    <caption>Información de la Solicitud</caption>
+    <position>0</position>
+    <view display_value="Default view">Default view</view>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_ui_section</sys_class_name>
+  </sys_ui_section>
+
+  <sys_ui_element action="INSERT_OR_UPDATE">
+    <sys_id>b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3</sys_id>
+    <element>nombre_solicitante</element><position>0</position><column>0</column>
+    <section display_value="Información de la Solicitud">a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2</section>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_ui_element</sys_class_name>
+  </sys_ui_element>
+
+  <sys_ui_element action="INSERT_OR_UPDATE">
+    <sys_id>c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4</sys_id>
+    <element>descripcion</element><position>1</position><column>0</column>
+    <section display_value="Información de la Solicitud">a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2</section>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_ui_element</sys_class_name>
+  </sys_ui_element>
+
+  <sys_ui_element action="INSERT_OR_UPDATE">
+    <sys_id>d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5</sys_id>
+    <element>observaciones</element><position>2</position><column>0</column>
+    <section display_value="Información de la Solicitud">a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2</section>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_ui_element</sys_class_name>
+  </sys_ui_element>
+
+  <sys_user_role action="INSERT_OR_UPDATE">
+    <sys_id>c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0</sys_id>
+    <name>x_snc_form_sol.user</name>
+    <description>Usuario con acceso para crear y ver solicitudes</description>
+    <suffix>user</suffix>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_user_role</sys_class_name>
+  </sys_user_role>
+
+  <sys_user_role action="INSERT_OR_UPDATE">
+    <sys_id>d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1</sys_id>
+    <name>x_snc_form_sol.admin</name>
+    <description>Administrador con acceso completo a la aplicación</description>
+    <suffix>admin</suffix>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_user_role</sys_class_name>
+  </sys_user_role>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <sys_id>e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2</sys_id>
+    <name>x_snc_form_sol_solicitud</name><operation>create</operation><type>record</type>
+    <roles>x_snc_form_sol.user</roles>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_security_acl</sys_class_name>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <sys_id>f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3</sys_id>
+    <name>x_snc_form_sol_solicitud</name><operation>read</operation><type>record</type>
+    <roles>x_snc_form_sol.user</roles>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_security_acl</sys_class_name>
+  </sys_security_acl>
+
+  <sys_security_acl action="INSERT_OR_UPDATE">
+    <sys_id>a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4</sys_id>
+    <name>x_snc_form_sol_solicitud</name><operation>write</operation><type>record</type>
+    <roles>x_snc_form_sol.admin</roles>
+    <sys_package display_value="Formulario de Solicitud">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</sys_package>
+    <sys_class_name>sys_security_acl</sys_class_name>
+  </sys_security_acl>
+
+</unload>

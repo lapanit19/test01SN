@@ -1,0 +1,27 @@
+{
+  "name": "Formulario de Solicitud",
+  "scope": "x_snc_form_sol",
+  "version": "1.0.0",
+  "description": "Aplicación App Engine para registrar solicitudes con nombre, observaciones y descripción. Desarrollada para Citizen Developer.",
+  "vendor": "lapanit19",
+  "tables": [
+    {
+      "name": "x_snc_form_sol_solicitud",
+      "label": "Solicitud",
+      "extends": "task",
+      "fields": [
+        { "element": "nombre_solicitante", "label": "Nombre del Solicitante", "type": "string", "max_length": 255, "mandatory": true },
+        { "element": "observaciones", "label": "Observaciones", "type": "string", "max_length": 4000, "mandatory": false, "ui_type": "multi_line_text" },
+        { "element": "descripcion", "label": "Descripción", "type": "string", "max_length": 4000, "mandatory": true, "ui_type": "multi_line_text" }
+      ]
+    }
+  ],
+  "roles": [
+    { "name": "x_snc_form_sol.user", "description": "Usuario: puede crear y ver solicitudes" },
+    { "name": "x_snc_form_sol.admin", "description": "Administrador: acceso completo a solicitudes" }
+  ],
+  "compatibility": {
+    "platform": "ServiceNow", "min_version": "Tokyo",
+    "app_engine": true, "citizen_developer": true, "mobile": true
+  }
+}

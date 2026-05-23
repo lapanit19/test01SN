@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tables>
+  <table name="x_snc_form_sol_solicitud" label="Solicitud" label_plural="Solicitudes"
+         extends="task" create_access="true" read_access="true" write_access="true" delete_access="false">
+    <fields>
+      <field name="nombre_solicitante" label="Nombre del Solicitante" type="string" max_length="255" mandatory="true" active="true"/>
+      <field name="observaciones" label="Observaciones" type="string" max_length="4000" mandatory="false" active="true" ui_type="multi_line_text"/>
+      <field name="descripcion" label="Descripción" type="string" max_length="4000" mandatory="true" active="true" ui_type="multi_line_text"/>
+    </fields>
+  </table>
+</tables>

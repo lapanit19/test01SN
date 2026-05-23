@@ -1,0 +1,20 @@
+{
+  "table": "x_snc_form_sol_solicitud",
+  "view": "Default view",
+  "title": "Nueva Solicitud",
+  "sections": [
+    {
+      "caption": "Información de la Solicitud",
+      "columns": 1,
+      "elements": [
+        { "field": "nombre_solicitante", "label": "Nombre del Solicitante", "type": "string", "mandatory": true, "placeholder": "Ingrese el nombre completo del solicitante" },
+        { "field": "descripcion", "label": "Descripción", "type": "multi_line_text", "mandatory": true, "rows": 4, "placeholder": "Describa detalladamente el requerimiento" },
+        { "field": "observaciones", "label": "Observaciones", "type": "multi_line_text", "mandatory": false, "rows": 3, "placeholder": "Agregue observaciones adicionales si es necesario" }
+      ]
+    }
+  ],
+  "ui_actions": [
+    { "name": "submit", "label": "Enviar Solicitud", "type": "ui_action", "condition": "current.isNewRecord()" },
+    { "name": "save", "label": "Guardar", "type": "ui_action" }
+  ]
+}
