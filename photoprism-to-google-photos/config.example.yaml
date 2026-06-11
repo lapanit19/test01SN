@@ -1,0 +1,43 @@
+# Copia este archivo como config.yaml y completa tus datos.
+
+photoprism:
+  url: "https://mi-photoprism.example.com"
+
+  # Opción A (recomendada): contraseña de aplicación generada en
+  # PhotoPrism > Ajustes > Cuenta > Contraseñas de aplicación
+  app_password: ""
+
+  # Opción B: usuario y contraseña normales (si no usas app_password)
+  username: ""
+  password: ""
+
+  # Pon en false solo si tu PhotoPrism usa un certificado autofirmado
+  verify_ssl: true
+
+google:
+  # Archivo de credenciales OAuth descargado desde Google Cloud Console
+  # (tipo "Aplicación de escritorio")
+  client_secret_file: "client_secret.json"
+
+  # Se genera automáticamente la primera vez que autorizas la app
+  token_file: "token.json"
+
+migration:
+  # Carpeta temporal donde se descargan los archivos antes de subirlos
+  download_dir: "./downloads"
+
+  # Archivo donde se guarda el progreso (permite reanudar si se interrumpe)
+  state_file: "./migration_state.json"
+
+  # Cache de álbumes ya creados en Google Photos
+  album_cache_file: "./album_cache.json"
+
+  # Cuántas fotos pedir a PhotoPrism por página
+  page_size: 200
+
+  # Si es true, recrea en Google Photos los álbumes de PhotoPrism
+  sync_albums: true
+
+  # Si es true, no sube nada: solo descarga, escribe metadatos y muestra
+  # lo que haría (útil para probar antes de migrar de verdad)
+  dry_run: false

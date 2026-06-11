@@ -1,0 +1,9 @@
+config.yaml
+client_secret.json
+token.json
+downloads/
+migration_state.json
+album_cache.json
+venv/
+__pycache__/
+*.pyc
