@@ -26,6 +26,7 @@ from tqdm import tqdm
 from google_photos_client import GooglePhotosClient
 from metadata_utils import apply_metadata
 from photoprism_client import PhotoPrismClient
+from takeout_sidecar import build_sidecar_index, find_sidecar
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("migrate")
@@ -84,8 +85,37 @@ def build_album_membership(pp_client, albums):
     return membership
 
 
+def merge_sidecar_metadata(uid, base_name, original_name, taken_at, lat, lng, description,
+                            album_membership, sidecar_index, prefer_sidecar):
+    """Completa (o, si prefer_sidecar=True, sobrescribe) los metadatos de
+    PhotoPrism con los de un sidecar JSON de Google Takeout, si existe."""
+    sidecar = find_sidecar(base_name, sidecar_index) or find_sidecar(original_name, sidecar_index)
+    if not sidecar:
+        return taken_at, lat, lng, description
+
+    if sidecar.get("taken_at") and (prefer_sidecar or not taken_at):
+        taken_at = sidecar["taken_at"]
+
+    if sidecar.get("lat") is not None and (prefer_sidecar or not (lat or lng)):
+        lat, lng = sidecar["lat"], sidecar["lng"]
+
+    if sidecar.get("description") and (prefer_sidecar or not description):
+        description = sidecar["description"]
+
+    if sidecar.get("people"):
+        people_str = "Personas: " + ", ".join(sidecar["people"])
+        description = f"{description}\n{people_str}" if description else people_str
+
+    if sidecar.get("favorite"):
+        favorites = album_membership.setdefault(uid, [])
+        if "Favoritos" not in favorites:
+            favorites.append("Favoritos")
+
+    return taken_at, lat, lng, description
+
+
 def process_photo(photo, pp_client, gp_client, album_membership, album_cache,
-                   album_cache_file, download_dir, dry_run):
+                   album_cache_file, download_dir, dry_run, sidecar_index, prefer_sidecar):
     uid = photo["UID"]
 
     try:
@@ -97,12 +127,19 @@ def process_photo(photo, pp_client, gp_client, album_membership, album_cache,
     file_hash = photo.get("Hash")
     file_name = photo.get("FileName") or uid
     base_name = os.path.basename(file_name) or f"{uid}.jpg"
+    original_name = photo.get("OriginalName")
 
     taken_at = parse_taken_at(photo.get("TakenAtLocal") or photo.get("TakenAt"))
     lat = photo.get("Lat")
     lng = photo.get("Lng")
     title = photo.get("Title", "")
     description = (details.get("Details") or {}).get("Description") or title
+
+    if sidecar_index:
+        taken_at, lat, lng, description = merge_sidecar_metadata(
+            uid, base_name, original_name, taken_at, lat, lng, description,
+            album_membership, sidecar_index, prefer_sidecar,
+        )
 
     local_path = os.path.join(download_dir, f"{uid}_{base_name}")
 
@@ -167,6 +204,8 @@ def main():
     page_size = m_cfg.get("page_size", 200)
     sync_albums = m_cfg.get("sync_albums", True)
     dry_run = args.dry_run or m_cfg.get("dry_run", False)
+    takeout_sidecar_dirs = m_cfg.get("takeout_sidecar_dirs") or []
+    prefer_sidecar = m_cfg.get("prefer_sidecar_metadata", False)
 
     os.makedirs(download_dir, exist_ok=True)
 
@@ -190,6 +229,11 @@ def main():
         album_membership = build_album_membership(pp_client, albums)
         total_in_albums = sum(len(v) for v in album_membership.values())
         logger.info("%d fotos pertenecen a algún álbum.", total_in_albums)
+
+    sidecar_index = {}
+    if takeout_sidecar_dirs:
+        logger.info("Indexando sidecars de Google Takeout en %s ...", takeout_sidecar_dirs)
+        sidecar_index = build_sidecar_index(takeout_sidecar_dirs)
 
     gp_client = None
     if not dry_run:
@@ -215,6 +259,7 @@ def main():
                 ok = process_photo(
                     photo, pp_client, gp_client, album_membership,
                     album_cache, album_cache_file, download_dir, dry_run,
+                    sidecar_index, prefer_sidecar,
                 )
             except Exception as e:
                 logger.error("Error procesando %s (%s): %s", uid, photo.get("FileName"), e)

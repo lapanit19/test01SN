@@ -41,3 +41,17 @@ migration:
   # Si es true, no sube nada: solo descarga, escribe metadatos y muestra
   # lo que haría (útil para probar antes de migrar de verdad)
   dry_run: false
+
+  # Carpetas (puedes poner varias) donde tienes JSON de Google Takeout
+  # repartidos (p.ej. "IMG_1234.jpg.json" o
+  # "IMG_1234.jpg.supplemental-metadata.json"). Se usan para completar
+  # fecha, GPS, descripción, personas y favoritos cuando PhotoPrism no
+  # tenga ese dato.
+  takeout_sidecar_dirs:
+    - "/ruta/a/Takeout/Google Fotos"
+    # - "/otra/ruta/con/jsons"
+
+  # Si es true, los datos del sidecar de Takeout sobrescriben a los de
+  # PhotoPrism cuando ambos existen. Si es false (por defecto), el sidecar
+  # solo rellena lo que falte en PhotoPrism.
+  prefer_sidecar_metadata: false

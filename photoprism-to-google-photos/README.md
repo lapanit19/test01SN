@@ -110,6 +110,40 @@ quedó (no vuelve a subir lo ya procesado).
 - `token.json` — credenciales OAuth de Google (no la compartas ni la subas
   a un repositorio).
 
+## Completar metadatos con JSON de Google Takeout
+
+Si tienes archivos JSON de una exportación previa de Google Takeout
+(`IMG_1234.jpg.json`, `IMG_1234.jpg.supplemental-metadata.json`, etc.)
+repartidos en varias carpetas, el script puede usarlos para completar
+información que falte en PhotoPrism: fecha exacta, coordenadas GPS,
+descripción, personas etiquetadas y favoritos.
+
+En `config.yaml`, dentro de `migration`, añade las rutas donde están esos
+JSON:
+
+```yaml
+migration:
+  takeout_sidecar_dirs:
+    - "/ruta/a/Takeout/Google Fotos"
+    - "/otra/carpeta/con/jsons"
+  prefer_sidecar_metadata: false
+```
+
+Al iniciar, el script recorre esas carpetas, indexa todos los `.json`
+(usando tanto el nombre del archivo como el campo `title` interno, para
+sobrevivir a los nombres truncados de Takeout) y, para cada foto de
+PhotoPrism, busca un sidecar que coincida por nombre de archivo.
+
+- Con `prefer_sidecar_metadata: false` (por defecto), el JSON solo **rellena
+  huecos**: si PhotoPrism ya tiene fecha/GPS/descripción, se respetan esos
+  valores.
+- Con `prefer_sidecar_metadata: true`, los datos del JSON de Takeout
+  **sobrescriben** a los de PhotoPrism cuando ambos existen.
+- Si el JSON marca la foto como favorita (`favorited: true`), se añade
+  además al álbum "Favoritos" en Google Photos.
+- Las personas etiquetadas en Takeout (`people`) se añaden como una línea
+  extra en la descripción ("Personas: Juan, Ana").
+
 ## Limitaciones conocidas
 
 - La descripción que ves en Google Photos proviene del campo `description`
